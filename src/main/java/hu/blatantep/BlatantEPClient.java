@@ -58,7 +58,8 @@ public class BlatantEPClient implements ClientModInitializer {
             if (target == null) continue;
             if (!isThrownBy(mc, pearl, target)) continue;
 
-            Vec3d land = Predictor.landing(mc.world, pearl.getPos(), pearl.getVelocity(), mc.player);
+         Vec3d pearlPos = new Vec3d(pearl.getX(), pearl.getY(), pearl.getZ());
+Vec3d land = Predictor.landing(mc.world, pearlPos, pearl.getVelocity(), mc.player);
             if (land != null) aim = land.add(0, Config.aimPart.yOffset, 0);
         }
 
@@ -88,8 +89,9 @@ public class BlatantEPClient implements ClientModInitializer {
     private boolean isThrownBy(MinecraftClient mc, EnderPearlEntity pearl, PlayerEntity target) {
         Entity owner = pearl.getOwner();
         if (owner != null) return owner == target;
-        // tartalék: a pearlhöz legközelebbi játékos
-        return pearl.getPos().distanceTo(target.getPos().add(0, 1.5, 0)) < 3.0;
+       Vec3d pp = new Vec3d(pearl.getX(), pearl.getY(), pearl.getZ());
+Vec3d tp = new Vec3d(target.getX(), target.getY() + 1.5, target.getZ());
+return pp.distanceTo(tp) < 3.0;
     }
 
     private void throwAt(MinecraftClient mc, Vec3d aim) {
