@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "blatantep",
+  "version": "${version}",
+  "name": "Blatant EP",
+  "description": "Ender pearl predictor es auto-dobo a bossbaron levo jatekosra.",
+  "authors": ["You"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["hu.blatantep.BlatantEPClient"],
+    "modmenu": ["hu.blatantep.ModMenuIntegration"]
+  },
+  "mixins": ["blatantep.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}

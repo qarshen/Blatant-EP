@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "hu.blatantep.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["BossBarHudAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}
